@@ -30,17 +30,17 @@ class $modify(FireMenuLayer, MenuLayer) {
 			auto world = chest->getParent()->convertToWorldSpace(chest->getPosition());
 			auto local = this->convertToNodeSpace(world);
 			// Put our button above the chest.
-			pos = CCPoint{ local.x, local.y + chest->getContentSize().height * 0.5f + 30.f };
+			pos = CCPoint{ local.x, local.y + chest->getContentSize().height * 0.5f + 35.f };
 		}
 
 		// Keep everything inside the screen.
 		pos.x = std::clamp(pos.x, 55.f, winSize.width - 55.f);
-		pos.y = std::clamp(pos.y, 45.f, winSize.height - 40.f);
+		pos.y = std::clamp(pos.y, 45.f, winSize.height - 45.f);
 
-		// Button image (resources/fire-in-the-hole.png), falls back to a text button.
+		// Button image (fire-in-the-hole.png), falls back to a text button.
 		CCNode* btnSpr = CCSprite::create("fire-in-the-hole.png"_spr);
 		if (btnSpr) {
-			btnSpr->setScale(.17f);
+			btnSpr->setScale(.35f);
 		} else {
 			auto fallback = ButtonSprite::create("Fire in the hole!", "bigFont.fnt", "GJ_button_06.png", .6f);
 			fallback->setScale(.55f);
@@ -62,7 +62,7 @@ class $modify(FireMenuLayer, MenuLayer) {
 		auto count = Mod::get()->getSavedValue<int64_t>("fire-count");
 		auto label = CCLabelBMFont::create(std::to_string(count).c_str(), "goldFont.fnt");
 		label->setScale(.7f);
-		label->setPosition(CCPoint{ pos.x, pos.y + 30.f });
+		label->setPosition(CCPoint{ pos.x, pos.y + 42.f });
 		label->setID("fire-in-the-hole-counter"_spr);
 		this->addChild(label, 100);
 		m_fields->m_counterLabel = label;
