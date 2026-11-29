@@ -15,7 +15,7 @@ class $modify(FireMenuLayer, MenuLayer) {
 		auto winSize = CCDirector::get()->getWinSize();
 
 		// Default position (top-right area) in case the daily chest can't be found.
-		CCPoint pos = { winSize.width - 60.f, winSize.height - 70.f };
+		CCPoint pos = CCPoint{ winSize.width - 60.f, winSize.height - 70.f };
 
 		// Try to find the daily chest button (Geode node IDs).
 		CCNode* chest = nullptr;
@@ -30,7 +30,7 @@ class $modify(FireMenuLayer, MenuLayer) {
 			auto world = chest->getParent()->convertToWorldSpace(chest->getPosition());
 			auto local = this->convertToNodeSpace(world);
 			// Put our button above the chest.
-			pos = { local.x, local.y + chest->getContentSize().height * 0.5f + 30.f };
+			pos = CCPoint{ local.x, local.y + chest->getContentSize().height * 0.5f + 30.f };
 		}
 
 		// Keep everything inside the screen.
@@ -55,14 +55,14 @@ class $modify(FireMenuLayer, MenuLayer) {
 		menu->setID("fire-in-the-hole-menu"_spr);
 		menu->setPosition(pos);
 		menu->addChild(btn);
-		btn->setPosition({ 0.f, 0.f });
+		btn->setPosition(CCPoint{ 0.f, 0.f });
 		this->addChild(menu, 100);
 
 		// Counter (above the button)
 		auto count = Mod::get()->getSavedValue<int64_t>("fire-count");
 		auto label = CCLabelBMFont::create(std::to_string(count).c_str(), "goldFont.fnt");
 		label->setScale(.7f);
-		label->setPosition({ pos.x, pos.y + 30.f });
+		label->setPosition(CCPoint{ pos.x, pos.y + 30.f });
 		label->setID("fire-in-the-hole-counter"_spr);
 		this->addChild(label, 100);
 		m_fields->m_counterLabel = label;
