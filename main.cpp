@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
+#include <algorithm>
 
 using namespace geode::prelude;
 
@@ -21,7 +22,9 @@ class $modify(FireMenuLayer, MenuLayer) {
 		if (auto rightMenu = this->getChildByID("right-side-menu")) {
 			chest = rightMenu->getChildByID("daily-chest-button");
 		}
-		if (!chest) chest = this->getChildByIDRecursive("daily-chest-button");
+		if (!chest) {
+			chest = this->getChildByID("daily-chest-button");
+		}
 
 		if (chest && chest->getParent()) {
 			auto world = chest->getParent()->convertToWorldSpace(chest->getPosition());
@@ -56,7 +59,7 @@ class $modify(FireMenuLayer, MenuLayer) {
 		this->addChild(menu, 100);
 
 		// Counter (above the button)
-		auto count = Mod::get()->getSavedValue<int64_t>("fire-count", 0);
+		auto count = Mod::get()->getSavedValue<int64_t>("fire-count");
 		auto label = CCLabelBMFont::create(std::to_string(count).c_str(), "goldFont.fnt");
 		label->setScale(.7f);
 		label->setPosition({ pos.x, pos.y + 30.f });
@@ -68,8 +71,8 @@ class $modify(FireMenuLayer, MenuLayer) {
 	}
 
 	void onFireInTheHole(CCObject*) {
-		auto count = Mod::get()->getSavedValue<int64_t>("fire-count", 0) + 1;
-		Mod::get()->setSavedValue<int64_t>("fire-count", count);
+		auto count = Mod::get()->getSavedValue<int64_t>("fire-count") + 1;
+		Mod::get()->setSavedValue("fire-count", count);
 
 		if (m_fields->m_counterLabel) {
 			auto label = m_fields->m_counterLabel;
