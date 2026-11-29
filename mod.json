@@ -11,6 +11,11 @@
 	"version": "v1.0.0",
 	"developer": "jpzindopagodin",
 	"description": "Adds a clickable \"Fire in the hole!\" button above the daily chest with a counter that goes up by 1 on every click.",
+	"resources": {
+		"sprites": [
+			"fire-in-the-hole.png"
+		]
+	},
 	"settings": {
 		"play-sound": {
 			"type": "bool",
